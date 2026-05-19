@@ -130,7 +130,15 @@ options:
                         Upper limit for solving time benchmark (default: 45)
 ```
 
-## Compatibility
+For a solver who averages between 1:00.00 and 1:30.00, you may wish to change the benchmarking limits. For example,
+
+```sh
+$ python compute_stats_csTimer.py --benchmark_low 60 --benchmark_high 90 <csv-file-name>
+```
+
+Note that benchmarks (and all computed statistics) are in units of seconds, and only time under one hour (i.e. times less than 59:59.59) are currently supported. 
+
+## OS Compatibility (MacOS, Windows, Linux)
 
 This tool will work from the command line of any Linux (Debian) or MacOS machine (as long as you have installed Python 3 and have the packages mentioned above).
 

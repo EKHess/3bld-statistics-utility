@@ -9,15 +9,15 @@ def parse_time(value):
     """
     Parse solve values.
 
-    Successful solve examples:
-        25.91
-
-    DNF examples:
+    Supported formats:
+        43.21
+        1:56.32
         DNF(19.16)
+        DNF(1:56.32)
 
     Returns:
-        float for successful solves
-        np.nan for DNF
+        float (total seconds) for successful solves
+        np.nan for DNFs
     """
 
     if pd.isna(value):
@@ -30,7 +30,14 @@ def parse_time(value):
         return np.nan
 
     try:
+        # Minute format
+        if ":" in s:
+            minutes, seconds = s.split(":")
+            return int(minutes) * 60 + float(seconds)
+
+        # Seconds-only format
         return float(s)
+
     except ValueError:
         return np.nan
 
